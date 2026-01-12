@@ -476,6 +476,7 @@ public function purch_add_details(){
 				$mess = "This transaction belongs to earlier month, cannot be edited";
 			//Cash transactions of earlier day not allowed:
 			elseif ($payment_mode_name == 'Cash' and date('Y-m-d',strtotime($date)) != Date('Y-m-d')):
+			//if($payment_mode_name == 'Cash' and date('Y-m-d',strtotime($date)) != Date('Y-m-d')):
 				$mess = "This is a cash transaction of an earlier day, cannot be edited";
 			endif;
 			//cancelled bills not allowed

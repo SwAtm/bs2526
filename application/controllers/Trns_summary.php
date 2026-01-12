@@ -29,7 +29,7 @@ class Trns_summary extends CI_Controller{
 			
 			$crud->set_table('trns_summary')
 				->set_subject('Transaction')
-				//->set_theme('datatables')
+				->set_theme('datatables')
 				->columns('id','series_id','no','date', 'party_id', 'expenses', 'amount','remark')
 				->display_as('series_id','Series')
 				->display_as('no','Trn Number')
@@ -52,7 +52,8 @@ class Trns_summary extends CI_Controller{
 				->add_action('Edit Summary',base_url('application/pencil.jpeg'),'','',array($this, 'check_editable'))
 				->add_action('View Details',base_url('application/view_details.png'),'trns_summary/view_details')
 				->add_action('Edi Details',base_url('application/view_details.png'),'trns_details/check_editable')
-				->add_action('Print Bill', base_url('application/print.png'), 'reports/print_bill');
+				->add_action('Print Bill', base_url('application/print.png'), 'reports/print_bill')
+				->add_action('Send Bill','','trns_summary/sendwa');
 				
 				/*
 				//second parameter can be blank in datatables theme.
@@ -336,6 +337,17 @@ class Trns_summary extends CI_Controller{
 			
 			
 			}
+			
+			public function sendwa($id){
+			$id = $this->uri->segment(3);
+			echo "$id";
+			
 
+			$this->load->view('templates/footer');		
+					
+			
+			
+			
+			}
 }
 ?>
