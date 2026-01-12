@@ -102,11 +102,23 @@
 		$frame_Size = 0;
 		QRcode::png($text, $file, $ecc, $pixel_Size, $frame_Size);
 		endif;
-		
-		$this->load->view('reports/print_bill',$data);
-		
-		
+		//if there is gst and party is regd and its a sale, advice to raise e-invoice:
+		if (($data['sgst']+$data['cgst']+$data['igst'])>0 and $data['party']['status']=='REGD' and $data['summary']['tran_type_name'] == "Sales"):
+			$this->session->temp_data = $data;
+			$this->load->view('templates/header');
+			$this->load->view('reports/advice_einvoice');
+			$this->load->view('templates/footer');
+		else:	
+			$this->load->view('reports/print_bill',$data);
+		endif;
 		}
+		
+		public function print_bill1(){
+		$data=$this->session->temp_data;
+		unset($_SESSION['temp_data']);
+		$this->load->view('reports/print_bill',$data);
+		}
+		
 		
 		public function tran_report(){
 		//set validation rules
