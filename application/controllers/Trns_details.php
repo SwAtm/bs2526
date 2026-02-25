@@ -408,6 +408,7 @@ public function purch_add_details(){
 				$data['party_id'] = $party_details['id'];
 				$data['party_status'] = $party_details['status'];
 				$data['expenses'] = $_POST['expenses'];
+				$data['mobile'] = $_POST['mobile'];
 				$data['party_gstno'] = $party_details['gstno'];
 				$data['party_state'] = $party_details['state'];
 				$data['party_state_io'] = $party_details['state_io'];

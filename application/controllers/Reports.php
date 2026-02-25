@@ -24,6 +24,11 @@
 	}
 
 	public function print_bill($id){
+		$this->load->library('bill_handler');
+		$this->bill_handler->print_bill($id, 'I');
+	}
+		
+		/*
 		$id = $this->uri->segment(3);
 		$data['summary']= $this->Trns_summary_model->get_details_by_id($id);
 		$data['party'] = $this->Party_model->get_details($data['summary']['party_id']);
@@ -62,7 +67,7 @@
 				//echo "<br>";
 			endforeach;
 		endif;
-		*/
+		
 				
 		foreach ($data['details'] as $det):
 			if ($det['gst_rate']>0):
@@ -105,8 +110,8 @@
 		
 		$this->load->view('reports/print_bill',$data);
 		
+		*/
 		
-		}
 		
 		public function tran_report(){
 		//set validation rules

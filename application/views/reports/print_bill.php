@@ -1,7 +1,8 @@
 <?php
-tfpdf();
+//tfpdf();
 //$amt = preg_replace("/(\d+?)(?=(\d\d)+(\d)(?!\d))(\.\d+)?/i", "$1,", $det['amount']);
 //$ntw = new \NTWIndia\NTWIndia();
+/*
 if ((count($details)>12) OR ($summary['payment_mode_name']=='Credit' and $summary['tran_type_name'] == 'Sales')):
 $pdf = new tFPDF('P', 'mm', array(210,296));
 $y = 266;
@@ -10,6 +11,7 @@ else:
 $pdf = new tFPDF('L', 'mm', array(210,148));
 $y = 118;
 endif;
+*/
 $i=1;
 $pdf->setLeftMargin(10);
 $pdf->SetAutoPageBreak(false);
@@ -126,16 +128,33 @@ endif;
 
 //$pdf->Image(base_url(IMGPATH.'home.png'),85,$y+10,5,'','',site_url('welcome/home'));
 //$pdf->Image(base_url(IMGPATH.'list.png'),105,$y+10,5,'','',site_url('trns_summary/summary'));
+if ($mode=='I' and $summary['mobile']!==''):
 $pdf->ln(5);
 $pdf->Cell(45,5,'Home',0, 0, 'C',1, site_url('welcome/home'));
 $pdf->Cell(45,5,'List',0, 0, 'C',1, site_url('trns_summary/summary'));
 $pdf->Cell(45,5,'Send',0, 0, 'C',1, site_url('trns_summary/sendwa/'.$summary['id']));
 $pdf->Cell(45,5,'Add Sales',0, 1, 'C',1, site_url('trns_details/sales_add_details'));
+elseif ($mode=='I' and $summary['mobile']==''):
+$pdf->ln(5);
+$pdf->Cell(60,5,'Home',0, 0, 'C',1, site_url('welcome/home'));
+$pdf->Cell(60,5,'List',0, 0, 'C',1, site_url('trns_summary/summary'));
+//$pdf->Cell(45,5,'Send',0, 0, 'C',1, site_url('trns_summary/sendwa/'.$summary['id']));
+$pdf->Cell(60,5,'Add Sales',0, 1, 'C',1, site_url('trns_details/sales_add_details'));
+endif;
 $pdf->SetY($y+10);
 $pdf->Cell(190,5,'Signature',0,0,'R');
-$filename="bill_".$summary['payment_mode_name'].' - '.$summary['tran_type_name']. ' - '.$summary['no'].".pdf";
-$pdf->Output($filename,'I');
 
+
+/*
+$filename="bill_".$summary['payment_mode_name'].' - '.$summary['tran_type_name']. ' - '.$summary['no'].".pdf";
+if ($this->session->tosend and $this->session->tosend=="Yes"):
+unset ($_SESSION['tosend']);
+$fullpath = SAVEPATH.$filename;
+return $fullpath;
+$pdf->Output($fullpath,'F');
+else:
+$pdf->Output($filename,'I');
+endif;
 /*
 
 
