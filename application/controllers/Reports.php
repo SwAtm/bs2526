@@ -24,6 +24,11 @@
 	}
 
 	public function print_bill($id){
+		$this->load->library('bill_handler');
+		$this->bill_handler->print_bill($id, 'I');
+	}
+		
+		/*
 		$id = $this->uri->segment(3);
 		$data['summary']= $this->Trns_summary_model->get_details_by_id($id);
 		$data['party'] = $this->Party_model->get_details($data['summary']['party_id']);
@@ -62,7 +67,7 @@
 				//echo "<br>";
 			endforeach;
 		endif;
-		*/
+		
 				
 		foreach ($data['details'] as $det):
 			if ($det['gst_rate']>0):
@@ -102,6 +107,7 @@
 		$frame_Size = 0;
 		QRcode::png($text, $file, $ecc, $pixel_Size, $frame_Size);
 		endif;
+
 		//if there is gst and party is regd and its a sale, advice to raise e-invoice:
 		if (($data['sgst']+$data['cgst']+$data['igst'])>0 and $data['party']['status']=='REGD' and $data['summary']['tran_type_name'] == "Sales"):
 			$this->session->temp_data = $data;
@@ -112,6 +118,13 @@
 			$this->load->view('reports/print_bill',$data);
 		endif;
 		}
+
+		
+		$this->load->view('reports/print_bill',$data);
+		
+		*/
+		
+
 		
 		public function print_bill1(){
 		$data=$this->session->temp_data;

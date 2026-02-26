@@ -408,6 +408,7 @@ public function purch_add_details(){
 				$data['party_id'] = $party_details['id'];
 				$data['party_status'] = $party_details['status'];
 				$data['expenses'] = $_POST['expenses'];
+				$data['mobile'] = $_POST['mobile'];
 				$data['party_gstno'] = $party_details['gstno'];
 				$data['party_state'] = $party_details['state'];
 				$data['party_state_io'] = $party_details['state_io'];
@@ -476,6 +477,7 @@ public function purch_add_details(){
 				$mess = "This transaction belongs to earlier month, cannot be edited";
 			//Cash transactions of earlier day not allowed:
 			elseif ($payment_mode_name == 'Cash' and date('Y-m-d',strtotime($date)) != Date('Y-m-d')):
+			//if($payment_mode_name == 'Cash' and date('Y-m-d',strtotime($date)) != Date('Y-m-d')):
 				$mess = "This is a cash transaction of an earlier day, cannot be edited";
 			endif;
 			//cancelled bills not allowed

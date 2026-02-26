@@ -31,10 +31,21 @@ a:hover
 </head>
 <body>
 	
+<?php if(!empty($message)): ?>
+    <div style="padding: 15px; background-color: #dff0d8; color: #3c763d; border: 1px solid #d6e9c6; border-radius: 4px; margin-bottom: 20px;">
+        <?php echo $message; ?>
+    </div>
+<?php endif; ?>
+
+
     <div style='height:20px;'></div>  
     <div>
     <?php echo $extra?>
     </div>
+
+
+
+
 
     <div>
 <?php echo $output; ?>
