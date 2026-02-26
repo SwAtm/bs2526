@@ -27,7 +27,7 @@
     <?php echo form_open('trns_summary/addeditmobile/' . $record['id']); ?>
         <?php echo form_hidden('id', $record['id']); ?>
         <div class="form-group">
-            <label for="mobile">Mobile Number: 10 digits, no spaces</label>
+            <label for="mobile">INDIAN Mobile Number: 10 digits, no spaces</label>
             <input type="text" name="mobile" id="mobile" maxlength="10" pattern="\d{10}"
                    value="<?php echo set_value('mobile', $record['mobile']); ?>" 
                    placeholder="Enter 10-digit number" autofocus>
