@@ -8,3 +8,4 @@ application/cache/*
 
 # Ignore environment-specific files
 .env
+.env.*
