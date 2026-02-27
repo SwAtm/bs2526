@@ -435,7 +435,27 @@ public function purch_add_details(){
 				$this->db->trans_complete();
 				unset($_SESSION['invent']);
 				unset($_SESSION['sales_details']);
-				redirect(site_url('Reports/print_bill/'.$trns_summary_id));
+			//if there is gst and party is regd and its a sale, advice to raise e-invoice:	
+				$gst=0;
+				foreach ($td as $det):
+					if ($det['gst_rate']>0):
+						$gst+=$det['gst_rate'];
+					endif;
+				endforeach;
+				
+				
+				if ($gst>0 and $data['party_status']=='REGD' and $series_details['tran_type_name'] == "Sales"):
+					$data['trns_summary_id']=$trns_summary_id;
+					$this->load->view('templates/header');
+					$this->load->view('reports/advice_einvoice',$data);
+					$this->load->view('templates/footer');
+				else:	
+					redirect(site_url('Reports/print_bill/'.$trns_summary_id));
+				endif;
+				
+				
+				
+				
 				/*
 				$this->load->view('templates/header');
 				$this->output->append_output("<a href =".site_url('trns_summary/summary').">Go to List</a href>");

@@ -125,13 +125,13 @@
 		*/
 		
 
-		
+		/*
 		public function print_bill1(){
 		$data=$this->session->temp_data;
 		unset($_SESSION['temp_data']);
 		$this->load->view('reports/print_bill',$data);
 		}
-		
+		*/
 		
 		public function tran_report(){
 		//set validation rules

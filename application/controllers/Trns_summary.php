@@ -400,7 +400,7 @@ class Trns_summary extends CI_Controller{
 						$this->session->set_flashdata('message', 'WhatsApp bill sent successfully!');
 					else:
 						 log_message('error', 'WhatsApp Send Failed: ' . print_r($result, true));
-						$this->session->set_flashdata('message', 'WhatsApp bill not sent, pl contact admin');
+						$this->session->set_flashdata('message', 'WhatsApp bill not sent, pl contact admin'. print_r($result, true));
 					endif;	
 				
 			endif;
