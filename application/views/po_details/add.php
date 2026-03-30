@@ -35,6 +35,7 @@ echo "<th>Item id</th><th>Name</th><th>Rate</th><th>CL Bal</th><th>Order</th>";
 $i=0;
 foreach ($items as $item):
 $rate=$item['myprice']+($item['myprice']*$item['gstrate']/100);
+$rate=number_format($rate,2,".","");
 if(0==$rate):
 $rate='';
 endif;

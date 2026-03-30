@@ -32,6 +32,7 @@ $i=0;
 
 foreach ($items as $item):
 $rate=$item['myprice']+($item['myprice']*$item['gstrate']/100);
+$rate=number_format($rate,2,".", "");
 $added=0;
 if(0==$rate):
 $rate='';
